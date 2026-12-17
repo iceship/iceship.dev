@@ -1,0 +1,92 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import { Footer } from "../components/Footer.tsx";
+import BackToTop from "../components/BackToTop.tsx";
+import SearchModal from "../components/SearchModal.tsx";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogType?: string;
+  ogUrl?: string;
+}
+
+const {
+  title,
+  description = "iceship의 미니멀 개인 블로그",
+  ogTitle,
+  ogType = "website",
+  ogUrl,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <link
+      rel="shortcut icon"
+      href="/favicon.ico"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="iceship" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="iceship.dev RSS Feed"
+      href="/rss.xml"
+    />
+    {ogTitle && <meta property="og:title" content={ogTitle} />}
+    {ogTitle && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content="iceship.dev" />
+    <meta property="og:type" content={ogType} />
+    {ogUrl && <meta property="og:url" content={ogUrl} />}
+    <meta property="og:image" content="https://iceship.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://iceship.dev/og-image.png" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0a0a"
+      media="(prefers-color-scheme: dark)"
+    />
+  </head>
+  <body
+    class="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100"
+  >
+    <a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
+    <Header />
+    <slot />
+    <Footer />
+    <BackToTop client:load />
+    <SearchModal client:load />
+  </body>
+</html>

@@ -14,19 +14,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          deno-version: v2.x
+          node-version: 24
+          cache: npm
 
       - name: Install dependencies
-        run: deno install
+        run: npm ci
 
-      - name: Check code (format, lint, typecheck)
-        run: deno task check
+      - name: Type check
+        run: npm run check
 
-      - name: Test post validation
-        run: deno task test
+      - name: Test
+        run: npm test
 
-      - name: Validate posts and build project (Vite)
-        run: deno task build
+      - name: Build (모든 글의 front-matter 검증 포함)
+        run: npm run build
+
+      - name: Verify scroll animations survive CSS minification
+        run: grep -q 'animation-timeline:scroll()' dist/_astro/*.css
