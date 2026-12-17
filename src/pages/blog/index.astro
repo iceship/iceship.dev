@@ -1,0 +1,72 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getPosts } from "../../lib/posts.ts";
+import { PostCard } from "../../components/PostCard.tsx";
+
+const all = await getPosts();
+const tags = [...new Set(all.flatMap((p) => p.tags))].sort();
+---
+
+<Base title="글 — iceship.dev">
+  <main id="main-content" tabindex="-1" class="site-shell page-content">
+    <div class="page-heading">
+      <h1>글</h1>
+      <p>{all.length}개의 기록</p>
+    </div>
+    {tags.length > 0 && (
+      <nav class="tag-filter" aria-label="태그로 글 필터링">
+        <a href="/blog" aria-current="page">전체</a>
+        {tags.map((t) => (
+          <a href={`/blog?tag=${encodeURIComponent(t)}`}>
+            #{t}
+          </a>
+        ))}
+      </nav>
+    )}
+    <p class="empty-state" hidden>
+      해당하는 글이 없습니다. <a href="/blog">전체 글 보기</a>
+    </p>
+    {all.map((post) => <PostCard post={post} />)}
+    <script is:inline>
+      (() => {
+        const tag = new URLSearchParams(location.search).get("tag");
+        if (!tag) return;
+
+        const main = document.getElementById("main-content");
+        if (!main) return;
+
+        let visible = 0;
+        for (const article of main.querySelectorAll("article.post-entry")) {
+          let postTags = [];
+          try {
+            postTags = JSON.parse(article.dataset.tags ?? "[]");
+          } catch {
+            // 잘못된 data-tags는 태그 없는 글로 취급
+          }
+          const show = postTags.includes(tag);
+          article.hidden = !show;
+          if (show) visible += 1;
+        }
+
+        const count = main.querySelector(".page-heading p");
+        if (count) count.textContent = `${visible}개의 기록`;
+        document.title = `#${tag} — 글 — iceship.dev`;
+
+        const filter = main.querySelector("nav.tag-filter");
+        if (filter) {
+          for (const link of filter.querySelectorAll("a")) {
+            const linkTag = new URL(link.href).searchParams.get("tag");
+            if (linkTag === tag) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          }
+        }
+
+        const emptyState = main.querySelector("p.empty-state");
+        if (emptyState) emptyState.hidden = visible > 0;
+      })();
+    </script>
+  </main>
+</Base>

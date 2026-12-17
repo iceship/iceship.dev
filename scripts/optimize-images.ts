@@ -1,8 +1,10 @@
-import { join } from "@std/path";
-import sharp from "npm:sharp@^0.35.4";
+import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 
-const IMAGES_DIR = join(Deno.cwd(), "static", "images", "blog");
-const POSTS_DIR = join(Deno.cwd(), "posts");
+const IMAGES_DIR = join(process.cwd(), "public", "images", "blog");
+const POSTS_DIR = join(process.cwd(), "posts");
 const MAX_WIDTH = 1400; // 블로그 본문 레티나(2x) 대응 최대 가로 너비
 const WEBP_QUALITY = 82; // 시각적 손실 없이 높은 압축률을 제공하는 최적 퀄리티
 
@@ -20,12 +22,13 @@ interface ConversionResult {
 }
 
 async function optimizeImages() {
-  console.log("🔍 static/images/blog/ 폴더의 이미지 탐색 중...\n");
+  console.log("🔍 public/images/blog/ 폴더의 이미지 탐색 중...\n");
 
   const eligibleFiles: string[] = [];
   try {
-    for await (const entry of Deno.readDir(IMAGES_DIR)) {
-      if (entry.isFile && /\.(png|jpe?g)$/i.test(entry.name)) {
+    const entries = await readdir(IMAGES_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isFile() && /\.(png|jpe?g)$/i.test(entry.name)) {
         eligibleFiles.push(entry.name);
       }
     }
@@ -53,7 +56,7 @@ async function optimizeImages() {
     const outputPath = join(IMAGES_DIR, webpName);
 
     try {
-      const fileInfo = await Deno.stat(inputPath);
+      const fileInfo = await stat(inputPath);
       const oldSize = fileInfo.size;
 
       const instance = sharp(inputPath);
@@ -70,12 +73,12 @@ async function optimizeImages() {
         .webp({ quality: WEBP_QUALITY, effort: 6 })
         .toFile(outputPath);
 
-      const newFileInfo = await Deno.stat(outputPath);
+      const newFileInfo = await stat(outputPath);
       const newSize = newFileInfo.size;
 
       // 원본 파일 삭제 (동일 파일명이 아닐 때만)
       if (inputPath !== outputPath) {
-        await Deno.remove(inputPath);
+        await rm(inputPath);
       }
 
       const ratio = (((oldSize - newSize) / oldSize) * 100).toFixed(1);
@@ -101,10 +104,11 @@ async function optimizeImages() {
   let updatedPostCount = 0;
 
   try {
-    for await (const entry of Deno.readDir(POSTS_DIR)) {
-      if (entry.isFile && entry.name.endsWith(".md")) {
+    const entries = await readdir(POSTS_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isFile() && entry.name.endsWith(".md")) {
         const postPath = join(POSTS_DIR, entry.name);
-        let content = await Deno.readTextFile(postPath);
+        let content = await readFile(postPath, "utf8");
         let changed = false;
 
         for (const res of results) {
@@ -115,7 +119,7 @@ async function optimizeImages() {
         }
 
         if (changed) {
-          await Deno.writeTextFile(postPath, content);
+          await writeFile(postPath, content);
           console.log(`  ✓ ${entry.name} 경로 갱신됨`);
           updatedPostCount++;
         }
@@ -143,6 +147,8 @@ async function optimizeImages() {
   console.log("==========================================\n");
 }
 
-if (import.meta.main) {
+if (
+  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   await optimizeImages();
 }

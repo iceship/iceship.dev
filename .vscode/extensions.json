@@ -1,6 +1,1 @@
-{
-  "recommendations": [
-    "denoland.vscode-deno",
-    "bradlc.vscode-tailwindcss"
-  ]
-}
+{ "recommendations": ["astro-build.astro-vscode", "bradlc.vscode-tailwindcss"] }

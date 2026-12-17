@@ -1,0 +1,47 @@
+---
+import SearchTrigger from "./SearchTrigger.tsx";
+
+// 빌드 중 경로는 "/index.html", "/blog.html" 형태라 끝의 파일명과 "/"를 떼낸다.
+const stripped = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "");
+const current = stripped === "" ? "/" : stripped;
+const isHome = current === "/";
+const isBlog = current === "/blog";
+const isBlogPost = current.startsWith("/blog/");
+const isAbout = current === "/about";
+---
+
+<header class="site-shell site-header">
+  {isHome ? (
+    <a href="/" class="site-name" data-current="true" aria-current="page">
+      iceship<span class="site-dot">.dev</span>
+    </a>
+  ) : (
+    <a
+      href="/"
+      class="site-name"
+      data-ancestor="true"
+      aria-current="true"
+    >
+      iceship<span class="site-dot">.dev</span>
+    </a>
+  )}
+  <div class="flex items-center gap-3 sm:gap-4">
+    <SearchTrigger client:load />
+    <nav class="site-nav" aria-label="주 메뉴">
+      {isBlogPost ? (
+        <a href="/blog" data-ancestor="true" aria-current="true">글</a>
+      ) : (
+        <a
+          href="/blog"
+          data-current={isBlog ? "true" : undefined}
+          aria-current={isBlog ? "page" : undefined}
+        >글</a>
+      )}
+      <a
+        href="/about"
+        data-current={isAbout ? "true" : undefined}
+        aria-current={isAbout ? "page" : undefined}
+      >소개</a>
+    </nav>
+  </div>
+</header>
