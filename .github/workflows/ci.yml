@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -34,3 +37,41 @@ jobs:
 
       - name: Verify scroll animations survive CSS minification
         run: grep -q 'animation-timeline:scroll()' dist/_astro/*.css
+
+      - name: Upload build
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  # main에 push되고 위 검사를 모두 통과했을 때만 VPS에 올린다.
+  # 배포 키는 서버의 블로그 폴더에 파일을 올리는 것만 할 수 있다.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Deploy to VPS
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          test -s dist/index.html
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rc --chmod=D755,F644 --delete-after --delay-updates --timeout=60 \
+            -e 'ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes' \
+            dist/ "blogdeploy@$HOST:/"

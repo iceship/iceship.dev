@@ -119,5 +119,6 @@ npm run check
 
 ## 배포
 
-`npm run build`로 생성된 정적 파일(`dist/`)을 nginx가 그대로 제공합니다.
+`main`에 push하면 GitHub Actions가 검사와 빌드를 하고, 통과했을 때만 정적 파일(`dist/`)을
+서버에 올립니다. nginx가 이 파일을 그대로 제공합니다.
 서버 설정은 `deploy/nginx-site.conf`와 `deploy/nginx-common.conf`를 참고하세요.
