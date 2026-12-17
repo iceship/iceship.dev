@@ -1,0 +1,8 @@
+name: iceship-dev
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:3010:8000"

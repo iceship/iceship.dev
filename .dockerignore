@@ -1,0 +1,8 @@
+.git
+.github
+.vscode
+.env*
+.DS_Store
+_fresh
+node_modules
+deploy
