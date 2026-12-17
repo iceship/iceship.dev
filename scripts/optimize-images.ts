@@ -99,15 +99,18 @@ async function optimizeImages() {
     }
   }
 
-  // posts/*.md 파일 내 이미지 경로 자동 교체
-  console.log("\n📝 마크다운(posts/*.md) 내 이미지 링크 업데이트 중...");
+  // posts/ 아래(연도별 폴더 포함) 모든 .md 파일 내 이미지 경로 자동 교체
+  console.log("\n📝 마크다운(posts/**/*.md) 내 이미지 링크 업데이트 중...");
   let updatedPostCount = 0;
 
   try {
-    const entries = await readdir(POSTS_DIR, { withFileTypes: true });
+    const entries = await readdir(POSTS_DIR, {
+      withFileTypes: true,
+      recursive: true,
+    });
     for (const entry of entries) {
       if (entry.isFile() && entry.name.endsWith(".md")) {
-        const postPath = join(POSTS_DIR, entry.name);
+        const postPath = join(entry.parentPath, entry.name);
         let content = await readFile(postPath, "utf8");
         let changed = false;
 
