@@ -42,7 +42,8 @@ RSS, 사이트맵, 검색 데이터를 정적 파일로 생성합니다.
 │       └── global.css      # Tailwind 및 전역 스타일
 ├── tests/                  # 단위 테스트
 ├── deploy/
-│   └── nginx-new.iceship.dev.conf  # nginx 서버 설정
+│   ├── nginx-site.conf     # nginx 서버 설정
+│   └── nginx-common.conf   # nginx 공통 설정
 ├── astro.config.mjs        # Astro 설정
 └── package.json
 ```
@@ -119,4 +120,4 @@ npm run check
 ## 배포
 
 `npm run build`로 생성된 정적 파일(`dist/`)을 nginx가 그대로 제공합니다.
-서버 설정은 `deploy/nginx-new.iceship.dev.conf`를 참고하세요.
+서버 설정은 `deploy/nginx-site.conf`와 `deploy/nginx-common.conf`를 참고하세요.
