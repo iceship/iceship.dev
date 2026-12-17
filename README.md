@@ -33,6 +33,7 @@ RSS, 사이트맵, 검색 데이터를 정적 파일로 생성합니다.
 │   ├── pages/
 │   │   ├── index.astro     # 홈
 │   │   ├── about.astro     # 소개
+│   │   ├── en.astro        # 영문 소개
 │   │   ├── 404.astro       # 에러 페이지
 │   │   ├── blog/           # 글 목록 및 상세 페이지
 │   │   ├── rss.xml.ts      # RSS 피드 (정적 엔드포인트)
@@ -49,6 +50,8 @@ RSS, 사이트맵, 검색 데이터를 정적 파일로 생성합니다.
 ```
 
 ## 시작하기
+
+Node.js 24 이상이 필요합니다.
 
 ```bash
 npm install        # 의존성 설치
@@ -84,13 +87,19 @@ npm run optimize:images  # 이미지 최적화
 
 - 본문 소제목은 `##` (h2) 또는 `###` (h3)부터 시작하며, 목차에 자동 수집되고
   `#` 앵커 링크가 생성됩니다.
-- 코드 블록에 언어 식별자(`bash`, `typescript`, `json`, `yaml` 등)를 지정하면
-  문법 하이라이팅과 복사 버튼이 활성화됩니다.
+- 코드 블록에는 언어 식별자와 무관하게 복사 버튼이 항상 붙습니다. 하이라이팅은
+  Prism 기본 언어(`html`, `css`, `javascript` 등)와 `src/lib/posts.ts`에서 추가로
+  import한 언어(`typescript`, `jsx`, `tsx`, `json`, `markdown`, `bash`, `yaml`)에만
+  적용되고, 그 외 언어는 일반 텍스트로 출력됩니다.
 - 이미지는 `public/images/blog/`에 저장하고 다음과 같이 첨부합니다.
   `![대체 텍스트 및 캡션](/images/blog/example.webp)` — 대체 텍스트(alt)를
   작성하면 이미지 하단에 캡션이 자동 생성되며, 지연 로딩이 자동 적용됩니다.
-- 외부 링크는 `target="_blank" rel="noopener noreferrer"`가 자동 부여되고,
-  `javascript:`, `data:` 등 위험한 프로토콜은 차단됩니다.
+- 링크는 `http(s)://`, `/`, `#`, `mailto:`로 시작하는 href만 허용하고 나머지
+  (상대 경로 포함)는 `#`으로 바뀝니다. `http://`/`https://` 외부 링크에는
+  `target="_blank" rel="noopener noreferrer"`가 자동 부여됩니다.
+- `npm run optimize:images`는 `public/images/blog/`의 PNG/JPG를 최대 너비
+  1400px WebP로 변환하고 원본을 삭제합니다. `posts/` 아래 모든 글(연도별 폴더
+  포함)의 이미지 경로도 자동으로 바뀝니다.
 
 ### 템플릿 예시
 
@@ -119,6 +128,10 @@ npm run check
 
 ## 배포
 
-`main`에 push하면 GitHub Actions가 검사와 빌드를 하고, 통과했을 때만 정적 파일(`dist/`)을
-서버에 올립니다. nginx가 이 파일을 그대로 제공합니다.
-서버 설정은 `deploy/nginx-site.conf`와 `deploy/nginx-common.conf`를 참고하세요.
+Pull Request에서는 검사와 빌드만 수행합니다. `main`에 push하면 검사와 빌드를
+거쳐 통과했을 때만 정적 파일(`dist/`)을 rsync로 서버에 올립니다. 이 과정에서
+서버에서 `dist/`에 없는 파일은 삭제됩니다.
+
+배포에는 `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST` GitHub Secrets가
+필요합니다. nginx 설정 파일은 CI가 배포하지 않으므로 서버에 직접 반영해야 하며,
+서버 내 경로는 각 파일의 주석을 참고하세요.
