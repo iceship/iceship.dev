@@ -5,6 +5,9 @@ summary: "Astro 블로그를 Deno Fresh 2로 마이그레이션하며 View Trans
 tags: ["fresh", "deno", "web-standards", "performance", "blog"]
 ---
 
+> 2026년 12월에 이 블로그는 다시 Astro 정적 사이트로 옮겼고, 지금은 VPS에서
+> 서비스한다. 아래는 Fresh 2로 운영하던 때의 기록이다.
+
 기존에 Bun + Astro 기반으로 운영하던 블로그를 **Deno 2 + Fresh 2** 환경으로
 완전히 이관했다. 이전하는 김에 구글의 최신 웹
 가이드라인(`modern-web-guidance`)을 적극 도입하여 다음 작업들을 한 번에 끝냈다:
