@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  lang="en"
+  title="iceship — Commerce & POS developer — iceship.dev"
+  description="Developer building Shopify apps, retail POS, and payment integrations for stores in Australia. Available for freelance and contract work."
+  ogTitle="iceship — Commerce & POS developer"
+  ogUrl="https://iceship.dev/hire"
+>
+  <main id="main-content" tabindex="-1" class="site-shell page-content">
+    <div class="page-heading">
+      <h1>Hi, I'm iceship</h1>
+      <p><a href="/about" hreflang="ko" lang="ko">한국어</a></p>
+    </div>
+    <div class="prose-blog">
+      <p>
+        I'm a developer based in Seoul who builds commerce software for
+        retail stores in Australia: Shopify apps, in-store POS systems, and
+        the payment and inventory integrations that connect them.
+      </p>
+      <p>
+        I work end to end, from data model and API to the screen staff use
+        at the counter, and I run what I build on my own servers. I'm
+        available for freelance and contract work.
+      </p>
+
+      <h2>What I can help with</h2>
+      <ul>
+        <li>
+          <strong>Shopify apps and integrations</strong> — custom apps,
+          catalog and inventory sync with other systems, Admin API work
+        </li>
+        <li>
+          <strong>Retail POS and payments</strong> — offline-first POS,
+          Stripe Terminal card payments, receipt printers and cash drawers,
+          GST-compliant receipts for Australia
+        </li>
+        <li>
+          <strong>Data pipelines between commerce systems</strong> — Shopify,
+          Lightspeed, supplier sites, and your own database, kept in sync
+          reliably
+        </li>
+        <li>
+          <strong>Self-hosting and DevOps</strong> — Linux servers, Docker,
+          nginx, CI/CD with GitHub Actions, Proxmox homelab
+        </li>
+        <li>
+          <strong>AI agents in real work</strong> — using coding agents and
+          local models to ship faster, with checks that keep the output
+          correct
+        </li>
+      </ul>
+
+      <h2>Selected work</h2>
+      <h3>Local-first POS for an Australian retail store</h3>
+      <p>
+        A point-of-sale system that keeps selling when the internet drops.
+        Barcode lookup in under 5 ms, offline cash sales with atomic stock
+        updates, Stripe Terminal (WisePOS E) card payments with decline,
+        cancel and recovery handling, and ATO-style GST receipts with
+        ePOS printer and cash drawer support. Vue 3 PWA, Deno + Hono,
+        PowerSync, PostgreSQL, in a pnpm monorepo with 87 end-to-end tests.
+      </p>
+      <h3>Shopify ↔ POS catalog sync</h3>
+      <p>
+        An idempotent pipeline that syncs products, variants, compare-at
+        prices and costs between Shopify and the store's POS database, so
+        running it twice never creates duplicates or drift. Deno, Drizzle
+        ORM, PostgreSQL.
+      </p>
+      <h3>Lightspeed POS image and description pipeline</h3>
+      <p>
+        One click on a purchase order pulls high-resolution product images
+        and descriptions from supplier sites and fills them into Lightspeed
+        POS, working around Lightspeed's matrix-product constraints. Saves
+        staff from uploading images by hand.
+      </p>
+      <h3>Homelab and self-hosted infrastructure</h3>
+      <p>
+        A multi-node Proxmox cluster with tested backup restores, Ansible
+        automation, and monitoring. This site is a static Astro build that
+        deploys to my VPS through GitHub Actions on every push.
+      </p>
+      <p>
+        I write about these projects (in Korean) on <a href="/blog">my blog</a>.
+      </p>
+
+      <h2>Tech I use</h2>
+      <p>
+        TypeScript, Node.js, Deno, Hono, Vue 3, Nuxt, Astro, Tailwind CSS,
+        PostgreSQL, Drizzle ORM, PowerSync, Shopify Admin API, Stripe
+        Terminal, Lightspeed API, Docker, nginx, GitHub Actions, Proxmox,
+        Ansible, Home Assistant.
+      </p>
+
+      <h2>Working together</h2>
+      <ul>
+        <li>
+          Based in Seoul (UTC+9), which overlaps most of the Australian
+          business day.
+        </li>
+        <li>Clear written updates in English; async-friendly.</li>
+        <li>Remote, freelance or contract.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <ul>
+        <li>
+          Email: <a href="mailto:iceship@gmail.com">iceship@gmail.com</a>
+        </li>
+        <li>
+          GitHub: <a href="https://github.com/iceship">github.com/iceship</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+</Base>

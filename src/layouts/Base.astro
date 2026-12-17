@@ -11,6 +11,7 @@ interface Props {
   ogTitle?: string;
   ogType?: string;
   ogUrl?: string;
+  lang?: string;
 }
 
 const {
@@ -19,11 +20,12 @@ const {
   ogTitle,
   ogType = "website",
   ogUrl,
+  lang = "ko",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
