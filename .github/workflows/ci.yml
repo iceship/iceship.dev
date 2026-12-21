@@ -61,6 +61,13 @@ jobs:
           name: dist
           path: dist
 
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci-deploy
+
       - name: Deploy to VPS
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -73,5 +80,5 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -rc --chmod=D755,F644 --delete-after --delay-updates --timeout=60 \
-            -e 'ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes' \
+            -e 'ssh -p 2222 -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes' \
             dist/ "blogdeploy@$HOST:/"
